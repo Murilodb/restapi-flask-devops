@@ -12,6 +12,16 @@ class DevConfig():
         }
 
 
+class ProdConfig():
+
+        # Em produção (ex.: MongoDB Atlas) use uma URI completa em MONGODB_URI,
+        # ex.: mongodb+srv://user:senha@cluster.mongodb.net/users
+        MONGODB_SETTINGS = {
+            "host": os.getenv("MONGODB_URI") or os.getenv("MONGODB_HOST"),
+            "db": os.getenv("MONGODB_DB", "users"),
+        }
+
+
 class MockConfig():
 
         MONGODB_SETTINGS = {
