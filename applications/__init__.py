@@ -1,7 +1,7 @@
 from flask import Flask
 from flask_restful import Api
 from .db import init_db
-from .app import Users, User
+from .app import Users, User, HealthCheck
 
 
 def create_app(config):
@@ -13,5 +13,6 @@ def create_app(config):
     # Register routes
     api.add_resource(Users, '/users')
     api.add_resource(User, '/user', '/user/<string:cpf>')
+    api.add_resource(HealthCheck, '/health')
 
     return app
