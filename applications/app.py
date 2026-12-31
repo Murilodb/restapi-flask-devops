@@ -65,3 +65,12 @@ class User(Resource):
             return {'message': 'User updated successfully'}, 200
 
         return {'message': 'User not found in database'}, 404
+
+    def delete(self, cpf):
+
+        response = (UserModel.objects(cpf=cpf))
+        if response:
+            response.delete()
+            return {'message': 'User deleted successfully'}, 200
+        else:
+            return {'message': 'User not found in database'}, 404

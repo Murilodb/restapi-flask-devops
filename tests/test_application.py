@@ -76,3 +76,8 @@ class TestApp():
         response = client.patch('/user', json=valid_user)
         assert response.status_code == 400
         assert response.get_json() == {'message': 'Invalid CPF'}
+
+    def test_delete_user(self, client, existing_user):
+        response = client.delete(f"/user/{existing_user['cpf']}")
+        assert response.status_code == 200
+        assert response.get_json() == {'message': 'User deleted successfully'}
