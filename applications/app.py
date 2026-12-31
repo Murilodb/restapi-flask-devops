@@ -52,3 +52,16 @@ class User(Resource):
             return jsonify(response)
 
         return {'message': 'User not found in database'}, 404
+
+    def pacth(self):
+        data = _user_parser.parse_args()
+
+        if not cpf_validator.validate(data['cpf']):
+            return {'message': 'Invalid CPF'}, 400
+
+        response = UserModel.objects(cpf=data['cpf'])
+        if response:
+            response.update(**data)
+            return {'message': 'User updated successfully'}, 200
+
+        return {'message': 'User not found in database'}, 404
