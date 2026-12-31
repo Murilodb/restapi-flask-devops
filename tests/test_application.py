@@ -70,3 +70,9 @@ class TestApp():
         response = client.patch('/user', json=valid_user)
         assert response.status_code == 200
         assert response.get_json() == {'message': 'User updated successfully'}
+
+    def test_patch_invalid_cpf(self, client, valid_user):
+        valid_user['cpf'] = 'xxxxx'
+        response = client.patch('/user', json=valid_user)
+        assert response.status_code == 400
+        assert response.get_json() == {'message': 'Invalid CPF'}
