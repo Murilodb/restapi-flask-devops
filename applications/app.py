@@ -53,7 +53,7 @@ class User(Resource):
 
         return {'message': 'User not found in database'}, 404
 
-    def pacth(self):
+    def patch(self):
         data = _user_parser.parse_args()
 
         if not cpf_validator.validate(data['cpf']):

@@ -64,3 +64,9 @@ class TestApp():
         response = client.get(f"/user/{existing_user['cpf']}")
         assert response.status_code == 200
         assert response.get_json()[0]['cpf'] == existing_user['cpf']
+
+    def test_patch_user(self, client, valid_user):
+        valid_user['first_name'] = 'Murilxxx'
+        response = client.patch('/user', json=valid_user)
+        assert response.status_code == 200
+        assert response.get_json() == {'message': 'User updated successfully'}
